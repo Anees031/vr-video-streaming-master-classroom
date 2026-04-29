@@ -4,7 +4,7 @@
     <title>logo_hello_vr_108px</title>
     <desc>Created with Sketch.</desc>
     <defs>
-        <radialGradient cx="-0.987171778%" cy="-11.7918161%" fx="-0.987171778%" fy="-11.7918161%" r="112.087492%" gradientTransform="translate(-0.009872,-0.117918),scale(0.893967,1.000000),translate(0.009872,0.117918)" id="radialGradient-1">
+        <radialGradient cx="0%" cy="0%" fx="0%" fy="0%" r="112.087492%" gradientTransform="translate(-0.009872,-0.117918),scale(0.893967,1.000000),translate(0.009872,0.117918)" id="radialGradient-1">
             <stop stop-color="#263238" stop-opacity="0.15" offset="32%"></stop>
             <stop stop-color="#263238" stop-opacity="0.0219" offset="62%"></stop>
             <stop stop-color="#263238" stop-opacity="0" offset="99.5%"></stop>

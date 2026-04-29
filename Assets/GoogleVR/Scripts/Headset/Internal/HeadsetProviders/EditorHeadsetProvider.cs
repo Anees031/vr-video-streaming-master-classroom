@@ -47,46 +47,15 @@ namespace Gvr.Internal
             get
             {
 #if UNITY_EDITOR
-                UnityEditor.XR.Daydream.SupportedHeadTracking minTrackingState
-                        = UnityEditor.PlayerSettings.VRDaydream.minimumSupportedHeadTracking;
-                UnityEditor.XR.Daydream.SupportedHeadTracking maxTrackingState
-                        = UnityEditor.PlayerSettings.VRDaydream.maximumSupportedHeadTracking;
-
-                if (minTrackingState == UnityEditor.XR.Daydream.SupportedHeadTracking.ThreeDoF
-                    && maxTrackingState == UnityEditor.XR.Daydream.SupportedHeadTracking.ThreeDoF)
+                // Daydream API has been deprecated, defaulting to editor settings
+                if (InstantPreview.IsActive
+                    && InstantPreview.Instance.supportsPositionalHeadTracking.isValid)
                 {
-                    return false;
+                    return InstantPreview.Instance.supportsPositionalHeadTracking.value;
                 }
-                else if (
-                    minTrackingState == UnityEditor.XR.Daydream.SupportedHeadTracking.ThreeDoF
-                    && maxTrackingState == UnityEditor.XR.Daydream.SupportedHeadTracking.SixDoF)
+                else
                 {
-                    if (InstantPreview.IsActive
-                        && InstantPreview.Instance.supportsPositionalHeadTracking.isValid)
-                    {
-                        return InstantPreview.Instance.supportsPositionalHeadTracking.value;
-                    }
-                    else
-                    {
-                        return GvrHeadset.editorSupportsPositionalHeadTracking;
-                    }
-                }
-                else // Positional head tracking required.
-                {
-                    if (InstantPreview.IsActive
-                        && InstantPreview.Instance.supportsPositionalHeadTracking.isValid
-                        && !InstantPreview.Instance.supportsPositionalHeadTracking.value)
-                    {
-                        string err_msg = "XRSettings > Daydream > Positional Head Tracking is "
-                                + "'required', but the connected device only supports "
-                                + "orientation.";
-                        if (!printedErrorMessages.Contains(err_msg))
-                        {
-                            Debug.LogError(err_msg);
-                            printedErrorMessages.Add(err_msg);
-                        }
-                    }
-                    return true;
+                    return GvrHeadset.editorSupportsPositionalHeadTracking;
                 }
 #else // UNITY_EDITOR
                 return false;

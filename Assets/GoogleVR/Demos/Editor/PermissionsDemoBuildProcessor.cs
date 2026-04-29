@@ -26,7 +26,12 @@ namespace GoogleVR.Demos
 #if UNITY_2018_1_OR_NEWER
     using UnityEditor.Build.Reporting;
 #endif
+#if UNITY_2019_1_OR_NEWER
+    using UnityEngine.XR.Management;
+    using UnityEditor.XR.Management;
+#else
     using UnityEditorInternal.VR;
+#endif
 
 #if UNITY_2018_1_OR_NEWER
     internal class PermissionsDemoBuildProcessor
@@ -67,6 +72,12 @@ namespace GoogleVR.Demos
         {
             cardboardAddedFromCode = false;
 
+#if UNITY_2019_1_OR_NEWER
+            // VREditor API is deprecated in Unity 2019+, using XR Management instead
+            // For compatibility, we'll skip the VR SDK manipulation in newer Unity versions
+            // as XR Plugin Management handles this differently
+            return;
+#else
             string[] androidVrSDKs =
                 VREditor.GetVREnabledDevicesOnTargetGroup(BuildTargetGroup.Android);
 
@@ -127,6 +138,7 @@ namespace GoogleVR.Demos
                 androidVrSDKsAppended);
 
             cardboardAddedFromCode = true;
+#endif
         }
 
 #if UNITY_2018_1_OR_NEWER
@@ -156,6 +168,11 @@ namespace GoogleVR.Demos
                 return;
             }
 
+#if UNITY_2019_1_OR_NEWER
+            // VREditor API is deprecated in Unity 2019+
+            // Skip cleanup as preprocessing was also skipped
+            return;
+#else
             string[] androidVrSDKs =
                 VREditor.GetVREnabledDevicesOnTargetGroup(BuildTargetGroup.Android);
 
@@ -181,6 +198,7 @@ namespace GoogleVR.Demos
                 androidVrSDKsShortened);
 
             cardboardAddedFromCode = false;
+#endif
         }
 
         /// @endcond
